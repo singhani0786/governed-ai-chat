@@ -1,0 +1,147 @@
+[
+  {
+    "id": "S01",
+    "title": "Microsoft: OAuth on-behalf-of flow",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow"
+  },
+  {
+    "id": "S02",
+    "title": "Microsoft: access-token validation",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens"
+  },
+  {
+    "id": "S03",
+    "title": "Microsoft: secure APIs by validating claims",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/claims-validation"
+  },
+  {
+    "id": "S04",
+    "title": "Microsoft: redirect URI restrictions",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/reply-url"
+  },
+  {
+    "id": "S05",
+    "title": "FastAPI tutorial",
+    "url": "https://fastapi.tiangolo.com/tutorial/"
+  },
+  {
+    "id": "S06",
+    "title": "React: thinking in React",
+    "url": "https://react.dev/learn/thinking-in-react"
+  },
+  {
+    "id": "S07",
+    "title": "FastMCP: mount into FastAPI",
+    "url": "https://gofastmcp.com/docs/integrations/fastapi"
+  },
+  {
+    "id": "S08",
+    "title": "MCP authorization specification",
+    "url": "https://modelcontextprotocol.io/specification/latest/basic/authorization"
+  },
+  {
+    "id": "S09",
+    "title": "FastMCP: external token verification",
+    "url": "https://gofastmcp.com/docs/servers/auth/token-verification"
+  },
+  {
+    "id": "S10",
+    "title": "Ollama: tool calling",
+    "url": "https://docs.ollama.com/capabilities/tool-calling"
+  },
+  {
+    "id": "S11",
+    "title": "GitHub: publishing Docker images",
+    "url": "https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images"
+  },
+  {
+    "id": "S12",
+    "title": "Docker: Compose networking",
+    "url": "https://docs.docker.com/compose/how-tos/networking/"
+  },
+  {
+    "id": "S13",
+    "title": "PostgreSQL tutorial",
+    "url": "https://www.postgresql.org/docs/current/tutorial.html"
+  },
+  {
+    "id": "S14",
+    "title": "Microsoft: add app roles",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps"
+  },
+  {
+    "id": "S15",
+    "title": "Microsoft: MSAL React getting started",
+    "url": "https://learn.microsoft.com/en-us/entra/msal/javascript/react/getting-started"
+  },
+  {
+    "id": "S16",
+    "title": "Microsoft: web API calling downstream APIs",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/scenario-web-api-call-api-overview"
+  },
+  {
+    "id": "S17",
+    "title": "Ollama: embeddings",
+    "url": "https://docs.ollama.com/capabilities/embeddings"
+  },
+  {
+    "id": "S18",
+    "title": "Nomic: embedding model card",
+    "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5"
+  },
+  {
+    "id": "S19",
+    "title": "Open-Meteo: current weather API",
+    "url": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "S20",
+    "title": "Open-Meteo: terms and attribution",
+    "url": "https://open-meteo.com/en/terms"
+  },
+  {
+    "id": "S21",
+    "title": "SearXNG: JSON search API",
+    "url": "https://docs.searxng.org/dev/search_api.html"
+  },
+  {
+    "id": "S22",
+    "title": "SearXNG: container deployment",
+    "url": "https://docs.searxng.org/admin/installation-docker"
+  },
+  {
+    "id": "S23",
+    "title": "pgvector: exact vector similarity search",
+    "url": "https://github.com/pgvector/pgvector"
+  },
+  {
+    "id": "S24",
+    "title": "OpenTelemetry: Python instrumentation",
+    "url": "https://opentelemetry.io/docs/languages/python/"
+  },
+  {
+    "id": "S25",
+    "title": "Redis: licensing options",
+    "url": "https://redis.io/legal/licenses/"
+  },
+  {
+    "id": "S26",
+    "title": "Docker: packet filtering and firewalls",
+    "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/"
+  },
+  {
+    "id": "S27",
+    "title": "OpenSSL: certificate requests and extensions",
+    "url": "https://docs.openssl.org/master/man1/openssl-req/"
+  },
+  {
+    "id": "S28",
+    "title": "GitHub: deployment environments",
+    "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+  },
+  {
+    "id": "S29",
+    "title": "Qwen: Qwen3-4B model card and license",
+    "url": "https://huggingface.co/Qwen/Qwen3-4B"
+  }
+]

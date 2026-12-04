@@ -1,0 +1,9 @@
+Week,Milestone / tickets,Hours at 22 h/week,Review gate
+1,M1: T01-T07,14 tickets + 1 review + 7 buffer,Show a green PR and a browser request reaching the containerized API.
+2,M2: T08-T14,18 tickets + 1 review + 3 buffer,"Create a conversation, exchange fixture messages, refresh and retain history."
+3,M3: T15-T21,20 tickets + 1 review + 1 buffer,A and B are isolated; MCP independently verifies their delegated identity.
+4,M4: T22-T28,18.5 tickets + 1 review + 2.5 buffer,"Direct chat, live weather and live web search work through the bounded loop."
+5,M5: T29-T35,16.5 tickets + 1 review + 4.5 buffer,A private-policy question produces an authorized cited answer and passes evaluation.
+6,M6: T36-T42,17.5 tickets + 1 review + 3.5 buffer,"Trace a tool to its user, demonstrate caching/limits and defeat isolation attacks."
+7,M7: T43-T49,17.5 tickets + 1 review + 3.5 buffer,"Deploy by pinned images, restore data and recover from a bad application release."
+8,M8: T50-T56,17 tickets + 1 review + 4 buffer,"Pass the acceptance suite, rebuild cleanly and explain the design independently."

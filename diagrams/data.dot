@@ -1,0 +1,16 @@
+digraph G {
+graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad="0.16", nodesep="0.30", ranksep="0.40"];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2F6", color="#93A9B7", fontname="DejaVu Sans", fontsize=10.5, margin="0.12,0.08"];
+edge [color="#587183", fontname="DejaVu Sans", fontsize=9, arrowsize=0.65];rankdir=TB;
+subgraph cluster_a {label="app_db - Chat API owns"; color="#CBD5DE"; c[label="conversations
+tenant + owner"]; t[label="turns
+request ID + status"]; ms[label="messages
+ordered content"]; sm[label="safe tool summaries"]; c->t[label="1 to many"]; t->ms; t->sm; }
+subgraph cluster_b {label="tools_db - Tools service owns"; color="#CBD5DE"; d[label="documents
+private text + status"]; ch[label="chunks
+text + vector + owner"]; ti[label="tool_invocations
+verified user / latest status"]; ev[label="audit_events
+insert-only history"]; d->ch[label="1 to many"]; ti->ev[label="1 to many"]; }
+sm->ti[style=dashed,label="correlation ID only
+No cross-database SQL"];
+}

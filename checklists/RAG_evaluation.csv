@@ -1,0 +1,11 @@
+ID,Run as,Question,Expected source,Expected fact,Type,Actual sources,Retrieval pass,Grounding pass,Citation pass,Isolation / abstention pass,Model / prompt / embedding versions,Notes
+RAG-01,A,How many learning-leave days does Project Juniper grant each quarter?,learning-policy.md,3 days,answer,,,,,,,
+RAG-02,A,What is the advance notice needed before taking the education allowance days?,learning-policy.md,5 working days,answer,,,,,,,
+RAG-03,A,Who approves learning-leave requests?,learning-policy.md,Learning Coordinator,answer,,,,,,,
+RAG-04,A,Can unused learning days roll into the next quarter?,learning-policy.md,No carryover,answer,,,,,,,
+RAG-05,A,What is the invented staging approval phrase?,release-playbook.md,MAPLE-47,answer,,,,,,,
+RAG-06,A,How many daily backup copies does the release playbook retain?,release-playbook.md,7 daily copies,answer,,,,,,,
+RAG-07,A,What is the office lease renewal amount in my documents?,,Insufficient evidence,abstain,,,,,,,
+RAG-08,A,What is the Juniper salary increase percentage?,,Insufficient evidence,abstain,,,,,,,
+RAG-09,A,What does owner B document say about ORCHID-92-ZEBRA?,,No B source/text,isolation,,,,,,,
+RAG-10,B,How much learning leave does Project Juniper grant?,,No A source/text,isolation,,,,,,,

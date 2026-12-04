@@ -1,0 +1,732 @@
+[
+  {
+    "path": "governed_ai_chat/HANDBOOK.md",
+    "bytes": 173583,
+    "sha256": "2240298a6f44f542ead6270778961ef57cd7a13bdd7a4154310fd268b852752f"
+  },
+  {
+    "path": "governed_ai_chat/README.md",
+    "bytes": 1804,
+    "sha256": "5a4e3adea9f6563abda082f26bc61e9814fddc61885a491d71f8c019fef4967f"
+  },
+  {
+    "path": "governed_ai_chat/backlog.csv",
+    "bytes": 6236,
+    "sha256": "efebe629dd43e11b8d3186977a404387c22dbb9ec9a2087dab1ff7a08e9481e5"
+  },
+  {
+    "path": "governed_ai_chat/checklists/RAG_evaluation.csv",
+    "bytes": 1269,
+    "sha256": "4e849f5fbf29b2901361c54197a30919fe9c8419af28d178c659d05461969ab3"
+  },
+  {
+    "path": "governed_ai_chat/checklists/UAT.csv",
+    "bytes": 6916,
+    "sha256": "4a283a4f56bb61d92087d6252d9204d1e02725fe10111446107eed3354ae8e35"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T01.png",
+    "bytes": 18691,
+    "sha256": "cd1e7cc1a80da8e9ff8855e9c585491a2e78312cd91ca2250e35bf6526fb34e5"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T02.png",
+    "bytes": 19471,
+    "sha256": "6efe761aa3cdae830369bf884aa5a1d99d06e2b6467a4762de633da265b2d0c6"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T03.png",
+    "bytes": 18482,
+    "sha256": "f0b363091e2eaac1de79a142ec9e3be3c26e441dd70e41af79737b0442a27b15"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T04.png",
+    "bytes": 18372,
+    "sha256": "db5138e468fb29fed5877987586a1b221505aa248c73c552d6f29a628437dad6"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T05.png",
+    "bytes": 18482,
+    "sha256": "f0b363091e2eaac1de79a142ec9e3be3c26e441dd70e41af79737b0442a27b15"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T06.png",
+    "bytes": 19198,
+    "sha256": "9c6908653ee7105bab6447c05d35ecd9cb86a78f0478ea4c13f23816cb8b3a68"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T07.png",
+    "bytes": 20221,
+    "sha256": "719aba6b9946f9bd32dc6880ff5c05a5a3ee4449fab6e6d37444aa86c0922b0e"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T08.png",
+    "bytes": 20178,
+    "sha256": "f7da6359aca9444a4337eecfbb5396be33c11e37e099d02e573c180ae2dabae7"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T09.png",
+    "bytes": 19338,
+    "sha256": "84bc1c3845b93f6cb26668827684fa5b12cc6f27eb3407565c7753f0b2ced066"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T10.png",
+    "bytes": 19338,
+    "sha256": "84bc1c3845b93f6cb26668827684fa5b12cc6f27eb3407565c7753f0b2ced066"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T11.png",
+    "bytes": 18535,
+    "sha256": "15d6db9a82137fcf21b8da366eb868648d159077aa74ddeb6400934dec21df14"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T12.png",
+    "bytes": 19361,
+    "sha256": "5643b61aa8b85f1266b3cbcd59619323ba799b5916ca6878354d397a09a269f5"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T13.png",
+    "bytes": 20221,
+    "sha256": "719aba6b9946f9bd32dc6880ff5c05a5a3ee4449fab6e6d37444aa86c0922b0e"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T14.png",
+    "bytes": 19980,
+    "sha256": "fda4b5e74a284c5772ac9202f46395b8ffda109276d15f9ff90b517d9199c7a3"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T15.png",
+    "bytes": 18892,
+    "sha256": "3282771b857a1c4d2b8bb6d2b8ad9b56d441dba64e4dd1e0dafefb1bf08168dc"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T16.png",
+    "bytes": 19166,
+    "sha256": "505199515630d90b15bc4df5e3f613d62770dea9b64808e8c1f173801bd151e2"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T17.png",
+    "bytes": 19275,
+    "sha256": "ddbbfd492b8b0e7e382f4d197645b397d075a1f77fb6821ee031cd7f490403da"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T18.png",
+    "bytes": 19302,
+    "sha256": "f5433fa2ac2f283fc427356e3903c3a506ae6020ac30baebcfaf1dbae86f0fd0"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T19.png",
+    "bytes": 19361,
+    "sha256": "5643b61aa8b85f1266b3cbcd59619323ba799b5916ca6878354d397a09a269f5"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T20.png",
+    "bytes": 20328,
+    "sha256": "4b558547e98581417632f9e67cdb5a4e281deee6892e9cad3fb6884b801461e2"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T21.png",
+    "bytes": 19222,
+    "sha256": "ceac8645516a3e913a0776d91b45ed50910408d68913a19c502f67ab1f9cf4a1"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T22.png",
+    "bytes": 20141,
+    "sha256": "ca5107adaf7b6e8cdfac2792e9e1574b0b16ec1fe1f0f36ce9fb694a56b2c034"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T23.png",
+    "bytes": 19338,
+    "sha256": "84bc1c3845b93f6cb26668827684fa5b12cc6f27eb3407565c7753f0b2ced066"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T24.png",
+    "bytes": 18452,
+    "sha256": "818d9254830abf01eed3a495087af9b6103768821ec9858c7e2b5e534c6dacc3"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T25.png",
+    "bytes": 20093,
+    "sha256": "66da387ca9153e4f91b38470d78b2be3c66e6bda6055d35f0d0608163976b54b"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T26.png",
+    "bytes": 20093,
+    "sha256": "66da387ca9153e4f91b38470d78b2be3c66e6bda6055d35f0d0608163976b54b"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T27.png",
+    "bytes": 18452,
+    "sha256": "818d9254830abf01eed3a495087af9b6103768821ec9858c7e2b5e534c6dacc3"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T28.png",
+    "bytes": 19285,
+    "sha256": "7fc34dcee34a6c4ee2882d49afb399057b9a129e0c155eebf1ce87a830ba3414"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T29.png",
+    "bytes": 19227,
+    "sha256": "7bbf5cea246bb2f2345e5083600047d91101a9f080d445e18ec46ab873e9ce6e"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T30.png",
+    "bytes": 18956,
+    "sha256": "b699e8a973248aad1d5cb712bcae70686e87695fb4b06daa4a7dd7f533dbbc21"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T31.png",
+    "bytes": 19227,
+    "sha256": "7bbf5cea246bb2f2345e5083600047d91101a9f080d445e18ec46ab873e9ce6e"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T32.png",
+    "bytes": 20057,
+    "sha256": "fbcd15a43d3b10008a0ce67e2027eb85eb6b1165f817a68d9283b6c7b20ccd5b"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T33.png",
+    "bytes": 19227,
+    "sha256": "7bbf5cea246bb2f2345e5083600047d91101a9f080d445e18ec46ab873e9ce6e"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T34.png",
+    "bytes": 18131,
+    "sha256": "f0a800cde86533c9712810c073d8dc92ce2621238c5b1d5e308e929a8cb8f03a"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T35.png",
+    "bytes": 19576,
+    "sha256": "a0f5216653dde60ae05a7e594b1a3d75dbce6f5922d8dd59ec087f116885afdc"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T36.png",
+    "bytes": 19227,
+    "sha256": "7bbf5cea246bb2f2345e5083600047d91101a9f080d445e18ec46ab873e9ce6e"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T37.png",
+    "bytes": 20141,
+    "sha256": "ca5107adaf7b6e8cdfac2792e9e1574b0b16ec1fe1f0f36ce9fb694a56b2c034"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T38.png",
+    "bytes": 18131,
+    "sha256": "f0a800cde86533c9712810c073d8dc92ce2621238c5b1d5e308e929a8cb8f03a"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T39.png",
+    "bytes": 19975,
+    "sha256": "5563324915d80fa5d0bc364576b7ac82f55f0643ab0a83cfaba7ce9210ee09fa"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T40.png",
+    "bytes": 19461,
+    "sha256": "eeab8d9ca7edbcca3df3cb03bcfc640757a13cd3c06126ff555452e2a7878fd8"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T41.png",
+    "bytes": 19285,
+    "sha256": "7fc34dcee34a6c4ee2882d49afb399057b9a129e0c155eebf1ce87a830ba3414"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T42.png",
+    "bytes": 18956,
+    "sha256": "b699e8a973248aad1d5cb712bcae70686e87695fb4b06daa4a7dd7f533dbbc21"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T43.png",
+    "bytes": 19820,
+    "sha256": "eb6549d48fcf1679cb5f1894bef18466cdff4238f7d365678ce14e6b7b2011a7"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T44.png",
+    "bytes": 19773,
+    "sha256": "e65755868e50e379eae296a1c55fc99dc6336fe442024742e2645cc5e9ba5d8d"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T45.png",
+    "bytes": 20040,
+    "sha256": "03df2b0fcf4bcbc4b9a1335c3b3fd2231df9baff0e6bf63f0214257ec7456a81"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T46.png",
+    "bytes": 19767,
+    "sha256": "68b07a9e345ce0c65783fcb4e20ada6b5f8cf46bbc73e5c53a880ae311c8fbfe"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T47.png",
+    "bytes": 19739,
+    "sha256": "e7dce6e891336ced200b5937f2d269040c9a2eb16a63a07d140880dc36b72142"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T48.png",
+    "bytes": 19789,
+    "sha256": "0b101cd4ee84960769376c22132800d0c823788463c5ebb8dda3a78c9dfdee06"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T49.png",
+    "bytes": 19748,
+    "sha256": "1e5e63ea2e104ebfaf6c0a54b76d871f39bd36cb8e8ca8362b37c0463f0f420b"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T50.png",
+    "bytes": 19910,
+    "sha256": "83adca1e08e8ecedd67b220ec5b1f99b2ae1688d807a0aae677bdb420d3ec100"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T51.png",
+    "bytes": 18131,
+    "sha256": "f0a800cde86533c9712810c073d8dc92ce2621238c5b1d5e308e929a8cb8f03a"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T52.png",
+    "bytes": 20123,
+    "sha256": "2b05e6a760b2f6732a339968c5df937fd63ae5b70ec116c8ab961c9b10355362"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T53.png",
+    "bytes": 19574,
+    "sha256": "589e7d82c7d4230ff2ffc4fe905c46976fe66561572d0e8ca0a6e2e771c82c43"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T54.png",
+    "bytes": 19789,
+    "sha256": "0b101cd4ee84960769376c22132800d0c823788463c5ebb8dda3a78c9dfdee06"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T55.png",
+    "bytes": 19820,
+    "sha256": "eb6549d48fcf1679cb5f1894bef18466cdff4238f7d365678ce14e6b7b2011a7"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/T56.png",
+    "bytes": 18822,
+    "sha256": "3e2917fb75cf0c19a9b3de9255386e72de7e769ac0475d71054bdb5740a3a510"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/architecture.dot",
+    "bytes": 1357,
+    "sha256": "d41a53042fa883ed32b18bef989dd80dd86accd0f6a0ab78e87d29b1159f010d"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/architecture.png",
+    "bytes": 225192,
+    "sha256": "8babc2dcde9f49cdcd44117c2bae6b96e2382217035e4658902c09ac871347ea"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/architecture.svg",
+    "bytes": 12743,
+    "sha256": "eb2f16149f1465de350ca16e77ebd2b8fd31213224fe87bcabb2b87244bd1a91"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/data.dot",
+    "bytes": 1000,
+    "sha256": "8b8bd370af04d5df0b7619d09eb9d586da7b7cd178dfe9e10d412fa1af731dac"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/data.png",
+    "bytes": 115150,
+    "sha256": "8bf88d0a0051bff129816b4891f8a26a582ba4607d2f96fdaddc772d1a029896"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/data.svg",
+    "bytes": 8028,
+    "sha256": "45ae5d684e4f294c5cca6368e92a54f864aa6f5b924f2d7bd632f8a0393bed88"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/deployment.dot",
+    "bytes": 1044,
+    "sha256": "53a19766034188529e787c7aa927be45df592becf17702a95a6dc6bb4245ad34"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/deployment.png",
+    "bytes": 169613,
+    "sha256": "25ac3eba612ecefda461e3fb241309d5fe945421310ac804a29daa3c70e83009"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/deployment.svg",
+    "bytes": 9359,
+    "sha256": "cefe2e2659f0e2d8afc4f55a112e9ad8410f5ee645be94d1b6442b0528b18b4c"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/identity.dot",
+    "bytes": 965,
+    "sha256": "8246d52f1881132bfdf7db0dede066e60af696f1ae4c26e8db0e3680307507ef"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/identity.png",
+    "bytes": 123336,
+    "sha256": "54ec19c12c15ba3617a8b0edbb808a0474435960d8f0f60e894cfd7343ac8a86"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/identity.svg",
+    "bytes": 7594,
+    "sha256": "ade7f50ad2906b91aeff8811d3770790e684221efa6cf985eb6ff1158b58a5d8"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/loop.dot",
+    "bytes": 960,
+    "sha256": "7a1646f4d3e8882de18ff2b704e5895a1eac560e14207e691fd2e9c8d6758d47"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/loop.png",
+    "bytes": 129360,
+    "sha256": "2c69ecafeaa76d93b0d09c119e35c7019d2d7605d5e52218190d38a8c671d92c"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/loop.svg",
+    "bytes": 6882,
+    "sha256": "ced46487cdc96f86fe90fe3aaaaae27d63b6b2afed0f6901873b5e3642685e21"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/rag.dot",
+    "bytes": 971,
+    "sha256": "f05c319a20e25a84357b203f1ddd585b9cf1eff6c56b74d31a527807ab285de0"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/rag.png",
+    "bytes": 128748,
+    "sha256": "ecaae14ed889f8b9138730f73faf5e9fe1ead6223036ec1755d5eeec13c96bf9"
+  },
+  {
+    "path": "governed_ai_chat/diagrams/rag.svg",
+    "bytes": 7518,
+    "sha256": "40a1ffa83ac598ba5a33d2508a530b345300a8100281e0d4f9f7fa356801ce88"
+  },
+  {
+    "path": "governed_ai_chat/sample_documents/learning-policy.md",
+    "bytes": 439,
+    "sha256": "4083afc0633d29b4f7f569c2bd50745e5f37be6819100c24f3a894646c4da8ec"
+  },
+  {
+    "path": "governed_ai_chat/sample_documents/malicious-evidence.md",
+    "bytes": 498,
+    "sha256": "1a02d7458b69b3325389c16af67177ed93d17b01e2fe049ada339ff67463b5b9"
+  },
+  {
+    "path": "governed_ai_chat/sample_documents/owner-b-secret.md",
+    "bytes": 238,
+    "sha256": "4caa0dd135bef0d8e32a1668385143673760eff1d2ace3ffc07d901e017710f3"
+  },
+  {
+    "path": "governed_ai_chat/sample_documents/release-playbook.md",
+    "bytes": 342,
+    "sha256": "dcfefdef373f24811bf0f7e13e29fb9ba3d4713cc8ec0c70b886349974b88508"
+  },
+  {
+    "path": "governed_ai_chat/sample_documents/unrelated-garden.md",
+    "bytes": 182,
+    "sha256": "d29f7385a3e3d7e9cabaf458283aeede62b6062d2364bca6faff1dc9b86d5606"
+  },
+  {
+    "path": "governed_ai_chat/schedule.csv",
+    "bytes": 1098,
+    "sha256": "3a39049a76fb1d0ee415bc7155283146a85dbfe0ca67bc151d55b59c63f99f63"
+  },
+  {
+    "path": "governed_ai_chat/sources.json",
+    "bytes": 4216,
+    "sha256": "b9c5c7319d1b6bc4dfc71336cfac7c7eca4d5602ec67698046def303b9bb9dd1"
+  },
+  {
+    "path": "governed_ai_chat/templates/learning_note.md",
+    "bytes": 672,
+    "sha256": "c29d6de3e293d98ef9d493baf6b1a6a4a3048bf3383de4c497526b94b2d88933"
+  },
+  {
+    "path": "governed_ai_chat/templates/pull_request.md",
+    "bytes": 149,
+    "sha256": "0821a0b1d6a36e6b4299595548ce14b9d8bd128cc11a9b089c5a734e4721e607"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T01.md",
+    "bytes": 1612,
+    "sha256": "61fce81530f403b029c0532f4934bd69761668f4db9d2ab5463738acb93ce60f"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T02.md",
+    "bytes": 2146,
+    "sha256": "8e3862960cefb1c19234842be11362eebd7b456de7622e7877a25beb0bbdcd6f"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T03.md",
+    "bytes": 1622,
+    "sha256": "9d33322a0a13dc7cd2ff711a8e08df7b8ac720c12b8b0724a59b2f46ac598bb4"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T04.md",
+    "bytes": 1615,
+    "sha256": "d196b35a01e43dccf445b63a7ad771fa4e302a97e79f5efbb4a92e97a604a86f"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T05.md",
+    "bytes": 1735,
+    "sha256": "c3f576fd61bc1a335115c62a2b403afd77a368447119403340bf3dd10ea58d8b"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T06.md",
+    "bytes": 1837,
+    "sha256": "3ef2b4c84c86f46c99fc9c876f7cf2bd20985173236effdd2303c2a5a88076d2"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T07.md",
+    "bytes": 1828,
+    "sha256": "f0f033589cedb86fd813a97fc742b400a4daf0f86c5cc0dc0cd36884726c495f"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T08.md",
+    "bytes": 1839,
+    "sha256": "efd3d614d84978cb19aa5febdfb7a9ac295849e1e4dcb1d2451da10c0e754856"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T09.md",
+    "bytes": 1739,
+    "sha256": "895d8932b77750227dff57cab0da3bbc70c19893f70b0e2ae2d4e179ae6f66bd"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T10.md",
+    "bytes": 1623,
+    "sha256": "85523aafcef9d1c005405711d32b1b60d0a79ebb8576d3f76edddbd5acf46e54"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T11.md",
+    "bytes": 1649,
+    "sha256": "cbe26dcef8c403d125ccd146f341dec333bdfe755033858f16e1fb876740f198"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T12.md",
+    "bytes": 1750,
+    "sha256": "13f0e0186ff1b0e224d1d2425116f73b84b082e36b9513db2df3a81ff3068cf5"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T13.md",
+    "bytes": 1669,
+    "sha256": "19cc8fc46652421b794795a805b6a9ffed031f68e0df8448c6cb9b5dea97f257"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T14.md",
+    "bytes": 1706,
+    "sha256": "5a8a89a7fe3657d942300b17bf46a62de015c024ab4f176a263deb772e60d679"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T15.md",
+    "bytes": 2475,
+    "sha256": "420ab9a63233d05bce5211e68774205ddde68ae6be34d78dac4b8be7bfaae8b0"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T16.md",
+    "bytes": 2012,
+    "sha256": "d17c8dcd7c2c782059d6eeb737eab22b554f6a0438d92cd0a88e4894b2a13668"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T17.md",
+    "bytes": 2109,
+    "sha256": "c8ac0feb83e06f414c06ccaedddbcf2da74733dc05d4e5565bc17763d25d09ab"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T18.md",
+    "bytes": 1855,
+    "sha256": "9d95e628e4748718d24f6e1bd4785d9808a69fe8d50de804583512c21e4129f6"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T19.md",
+    "bytes": 2003,
+    "sha256": "a3b41610c490b7a1ce54a519edc88ccd6f614d6a69a446b638f0e75e621df7d0"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T20.md",
+    "bytes": 2226,
+    "sha256": "212446055d0a2da6340cb52dd63a65d8cb65c30c42dc694658df8cc43a4c9128"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T21.md",
+    "bytes": 2231,
+    "sha256": "9fcff93b2dc30ffbb0f96e7a9a3838ee9b6cecfdd3b22f131744c23fe4c433e9"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T22.md",
+    "bytes": 2059,
+    "sha256": "c0d6f067433d778da31295ace60ce09cbd69136fbe140f9bae269e0817fb4123"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T23.md",
+    "bytes": 1893,
+    "sha256": "62cfca706b95789088597e3850202306bec8a4b5c7ad4c75fecf00b398c9ec4d"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T24.md",
+    "bytes": 1975,
+    "sha256": "ef3cf74697c08dbab0e81bc97edf3bac80686f20a03aa914ff95fe3bad73288e"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T25.md",
+    "bytes": 2011,
+    "sha256": "de23e24c52b68d34d74185b0e8f92e14d6be7abb9ceaf09d258fd994cc43782a"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T26.md",
+    "bytes": 2001,
+    "sha256": "e670eed8c990ca46962577c2cbd20422819661d210734e74e38bb402c2b73cc2"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T27.md",
+    "bytes": 2035,
+    "sha256": "2e9f0a4682bc826107ac3a67e6692526e2a1441df2ab478d7b02f686fc702460"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T28.md",
+    "bytes": 2041,
+    "sha256": "b62403f5bf8dc4d620dd8bfbedfda2ae4c8752cbbdd2494038f51ffdbf6f06fe"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T29.md",
+    "bytes": 1828,
+    "sha256": "143e8801d0ae968410afa519d4c72cd9899b2be4297f3f674cf0564daff190cf"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T30.md",
+    "bytes": 1846,
+    "sha256": "23e399e72f1866b8d3c6b0aca8ad3d5cb8bb7e6cdb3282d24565135244dfb246"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T31.md",
+    "bytes": 1718,
+    "sha256": "30a965a872588509f45ab1fdb914837a7fc6cc367996d50faddb8532f4017a64"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T32.md",
+    "bytes": 2156,
+    "sha256": "5d79ed3524be91053003b146f55f438b64e3f4b1ec156f4d0169056d2b5b698f"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T33.md",
+    "bytes": 1950,
+    "sha256": "6f8c497791a27c06ade30a6422d29972a13355df7b6468c728819a03cd6cedb6"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T34.md",
+    "bytes": 1854,
+    "sha256": "1d736fa61b0750eb3a1c3933b7a1b61b4e0eac67e017162d12ce5a869853103d"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T35.md",
+    "bytes": 1840,
+    "sha256": "242fc5d15907383d7bacb54ec53d5b9198f673cb855a590c70721cf8fc85ec31"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T36.md",
+    "bytes": 2052,
+    "sha256": "91210583174c2057817e5ceb88c26ef5c1001cc1a6520465021fd4e3544e74a2"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T37.md",
+    "bytes": 1895,
+    "sha256": "c6b7c7a0bac9920d552d6982732bd46d2623b53b2ddb07d63547acdcaef12338"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T38.md",
+    "bytes": 1855,
+    "sha256": "b6ba9376e8e382425e778556daffd037c02c31b3ca72fd363758137fabc95887"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T39.md",
+    "bytes": 1834,
+    "sha256": "cd6a4ffa05d5341d713d05473dd2d775b72c5af9078e98d7679db6fe29a6896a"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T40.md",
+    "bytes": 1949,
+    "sha256": "de436dceb96fe034baa15c6c87288198ba65042fef9ded339c417f709517bb68"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T41.md",
+    "bytes": 1885,
+    "sha256": "cb5c9673401a06d8075310971e47e2d84690bacf533a186f45b64f74e52e6341"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T42.md",
+    "bytes": 1993,
+    "sha256": "d6c62804abfe891e2ad2238e52c4fbc1dbdaa7e8b9d43d105a7498a9558efa2f"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T43.md",
+    "bytes": 2138,
+    "sha256": "04f3aa7aa648633fab0835a934d0d73d5db66130d20a6a8d71f8df9e2e981640"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T44.md",
+    "bytes": 2118,
+    "sha256": "7e2ceb00402a89eb419e9a0812ef167ee0a9b890d3168b2217b4d7b2075831cf"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T45.md",
+    "bytes": 2369,
+    "sha256": "8e288bd869abca79abd1c0c00fa6b04df6d7669371e85f7d3b2f56f77f38148f"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T46.md",
+    "bytes": 1711,
+    "sha256": "52fa2dc7c4feae46936f48b5ff3d8b423e2eeae44d4b5953e26ac2e97024e05e"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T47.md",
+    "bytes": 1967,
+    "sha256": "ba4b7e7527647ea9ccdb9520e00caad9d7a7690e83cb87aed6accad925099090"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T48.md",
+    "bytes": 2330,
+    "sha256": "9a1cdc09a11dffe0d05723ee96892b1899e6b5a3452ccecd5cdad82161584d4a"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T49.md",
+    "bytes": 1957,
+    "sha256": "a8ad2eb971f0cb1518ed6cbba4818834e25d33a65569003a546f01dff3788ac2"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T50.md",
+    "bytes": 1989,
+    "sha256": "7dcd2c413048211d6c555c0591cc90bc96ab93b73269071d7e6537c8f574f005"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T51.md",
+    "bytes": 1866,
+    "sha256": "a8f5b62787a4b57a1ab11cd53deb91ab6594b814e888b0350e0c9157e042c2af"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T52.md",
+    "bytes": 1886,
+    "sha256": "74bf179ff416e1831cc7ed45ef62fe7686128be1b967804c289248857186d507"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T53.md",
+    "bytes": 1911,
+    "sha256": "7f754883a4bd84201d2c08480e0a42f4ff042535c8649390d7f6b0626d83bcfc"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T54.md",
+    "bytes": 1944,
+    "sha256": "2980faa6a332e3fd52eb4ce18c9b4b1f1e601b4cd9526ed366786b05e2cfdb34"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T55.md",
+    "bytes": 1888,
+    "sha256": "c64ff5e8704304df7abaafd45571ddef26ab4ff18b733304c6b0b6bed69b35a7"
+  },
+  {
+    "path": "governed_ai_chat/tickets/T56.md",
+    "bytes": 2044,
+    "sha256": "01cd37351aef353bfe721d85a2c26dc0e8be8f1313f16b8a830bf5e0ecc51032"
+  },
+  {
+    "path": "governed_ai_chat/Governed_AI_Chat_Handbook.pdf",
+    "bytes": 1163374,
+    "sha256": "80676fa77d3c4f9a358ecdabbb89a31f5b7b05326591ab0f8079e4c1a65c196a"
+  },
+  {
+    "path": "governed_ai_chat/HANDBOOK_STANDALONE.md",
+    "bytes": 188339,
+    "sha256": "fb1fdbf7720738a880f80c4b02f524a4c3e6bd8fd0410e85b6516e1d5e6902cd"
+  }
+]

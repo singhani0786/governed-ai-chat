@@ -1,0 +1,22 @@
+digraph G {
+graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad="0.16", nodesep="0.30", ranksep="0.40"];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2F6", color="#93A9B7", fontname="DejaVu Sans", fontsize=10.5, margin="0.12,0.08"];
+edge [color="#587183", fontname="DejaVu Sans", fontsize=9, arrowsize=0.65];rankdir=TB;
+upload[label="Owned UTF-8 upload
+Chat proxies with OBO"];
+validate[label="Validate size / quota / identity
+Store private document"];
+chunk[label="Deterministic chunks
+800 chars / 120 overlap"];
+embed[label="Pinned Nomic embeddings
+Verify dimension / version"];
+db[label="PostgreSQL + pgvector
+Only ready documents"];
+query[label="knowledge_search
+Verified user query"];
+filter[label="Filter tenant + owner first
+Exact nearest-neighbor search"];
+answer[label="Evidence to model
+Validate source IDs / display citations"];
+upload->validate->chunk->embed->db; query->filter; db->filter[label="authorized corpus"]; filter->answer;
+}

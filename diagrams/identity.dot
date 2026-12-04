@@ -1,0 +1,21 @@
+digraph G {
+graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad="0.16", nodesep="0.30", ranksep="0.40"];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2F6", color="#93A9B7", fontname="DejaVu Sans", fontsize=10.5, margin="0.12,0.08"];
+edge [color="#587183", fontname="DejaVu Sans", fontsize=9, arrowsize=0.65];rankdir=TB;
+spa[label="1. React + MSAL
+Sign in with PKCE"];
+entra[label="Microsoft Entra ID
+Tenant issuer",fillcolor="#E7F2F1"];
+api[label="2. Chat API
+Validate token A"];
+obo[label="3. MSAL OBO exchange
+A + backend credential"];
+mcp[label="4. MCP resource server
+Validate token B independently"];
+audit[label="5. Durable tool audit
+User: tid + oid
+Client: Chat azp"];
+spa->entra[label="login / consent"]; entra->spa[label="A: aud = Chat API"];
+spa->api[label="Bearer A"]; api->obo; obo->entra[label="request Tools scope"]; entra->obo[label="B: aud = Tools API"];
+obo->mcp[label="Bearer B"]; mcp->audit[label="verified Principal"];
+}

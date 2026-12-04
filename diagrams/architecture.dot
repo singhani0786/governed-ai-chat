@@ -1,0 +1,20 @@
+digraph G {
+graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad="0.16", nodesep="0.30", ranksep="0.40"];
+node [shape=box, style="rounded,filled", fillcolor="#EAF2F6", color="#93A9B7", fontname="DejaVu Sans", fontsize=10.5, margin="0.12,0.08"];
+edge [color="#587183", fontname="DejaVu Sans", fontsize=9, arrowsize=0.65];rankdir=TB; browser[label="Browser
+React portal"]; entra[label="Microsoft Entra ID
+People and tokens",fillcolor="#E7F2F1"];
+subgraph cluster_vps {label="Existing Linux VPS - separate containers"; color="#CBD5DE"; web[label="web / Nginx
+SPA + HTTPS proxy"]; api[label="Chat API / FastAPI
+Policy + model loop"]; mcp[label="Tools / FastAPI + MCP
+3 curated tools + audit"];
+pg[label="PostgreSQL + pgvector
+app_db / tools_db"]; redis[label="Redis
+Cache + quota + leases"]; ollama[label="Ollama
+Chat + embedding models"]; sx[label="SearXNG
+Private JSON search"];
+web->api[label="token A / HTTPS"]; api->mcp[label="token B / HTTPS"];
+api->pg[label="app_db"]; mcp->pg[label="tools_db"]; api->redis; mcp->redis; api->ollama[label="chat"]; mcp->ollama[label="embed"]; mcp->sx; }
+weather[label="Open-Meteo
+External weather",fillcolor="#E7F2F1"]; engines[label="External search engines",fillcolor="#E7F2F1"]; browser->web[label="HTTPS by IP"]; browser->entra[label="sign in / PKCE"]; api->entra[label="OBO"]; mcp->weather; sx->engines;
+}
