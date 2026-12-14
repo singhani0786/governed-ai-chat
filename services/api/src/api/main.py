@@ -2,9 +2,26 @@ import json
 import logging
 import time
 import uuid
+from typing import Annotated
 
-from fastapi import FastAPI, Request
+from fastapi import Body, Depends, FastAPI, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
+from sqlalchemy.orm import Session
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from api import repositories
+from api.db import get_db
+from api.principal import Principal, get_current_principal
+from api.schemas import (
+    ApiError,
+    ConversationDetailResponse,
+    ConversationListResponse,
+    ConversationResponse,
+    CreateConversationRequest,
+    MessageResponse,
+)
 
 logger = logging.getLogger("api.access")
 if not logger.handlers:
@@ -31,9 +48,43 @@ class EchoResponse(BaseModel):
     request_id: str
 
 
+def _error_response(status_code: int, code: str, message: str) -> JSONResponse:
+    return JSONResponse(
+        status_code=status_code,
+        content={
+            "error": {
+                "code": code,
+                "message": message,
+                "trace_id": uuid.uuid4().hex,
+            }
+        },
+    )
+
+
 def create_app() -> FastAPI:
     """Create and configure the FastAPI application."""
     app = FastAPI(title="API Service")
+
+    @app.exception_handler(ApiError)
+    async def handle_api_error(_request: Request, exc: ApiError) -> JSONResponse:
+        return _error_response(exc.status_code, exc.code, exc.message)
+
+    @app.exception_handler(RequestValidationError)
+    async def handle_validation_error(
+        _request: Request, _exc: RequestValidationError
+    ) -> JSONResponse:
+        return _error_response(
+            422,
+            "validation_error",
+            "Invalid request parameters or payload.",
+        )
+
+    @app.exception_handler(StarletteHTTPException)
+    async def handle_http_exception(
+        _request: Request, exc: StarletteHTTPException
+    ) -> JSONResponse:
+        code = "not_found" if exc.status_code == 404 else "http_error"
+        return _error_response(exc.status_code, code, str(exc.detail))
 
     @app.middleware("http")
     async def log_requests(request: Request, call_next):
@@ -58,6 +109,74 @@ def create_app() -> FastAPI:
         return EchoResponse(
             text=payload.text,
             request_id=str(uuid.uuid4()),
+        )
+
+    @app.post(
+        "/v1/conversations",
+        response_model=ConversationResponse,
+        status_code=201,
+    )
+    def create_conversation(
+        principal: Annotated[Principal, Depends(get_current_principal)],
+        db: Annotated[Session, Depends(get_db)],
+        payload: Annotated[CreateConversationRequest | None, Body()] = None,
+    ) -> ConversationResponse:
+        title = payload.title if payload is not None else None
+        conversation = repositories.create_conversation(
+            db,
+            tenant_id=principal.tenant_id,
+            owner_oid=principal.owner_oid,
+            title=title,
+        )
+        return ConversationResponse.model_validate(conversation)
+
+    @app.get("/v1/conversations", response_model=ConversationListResponse)
+    def list_conversations(
+        principal: Annotated[Principal, Depends(get_current_principal)],
+        db: Annotated[Session, Depends(get_db)],
+        limit: Annotated[int, Query(ge=1, le=50)] = 20,
+        cursor: Annotated[str | None, Query()] = None,
+    ) -> ConversationListResponse:
+        items, next_cursor = repositories.list_conversations(
+            db,
+            tenant_id=principal.tenant_id,
+            owner_oid=principal.owner_oid,
+            limit=limit,
+            cursor=cursor,
+        )
+        return ConversationListResponse(
+            items=[ConversationResponse.model_validate(item) for item in items],
+            next_cursor=next_cursor,
+        )
+
+    @app.get(
+        "/v1/conversations/{conversation_id}",
+        response_model=ConversationDetailResponse,
+    )
+    def get_conversation(
+        conversation_id: uuid.UUID,
+        principal: Annotated[Principal, Depends(get_current_principal)],
+        db: Annotated[Session, Depends(get_db)],
+        limit: Annotated[int, Query(ge=1, le=100)] = 50,
+        cursor: Annotated[str | None, Query()] = None,
+    ) -> ConversationDetailResponse:
+        conversation, messages, next_cursor = (
+            repositories.get_conversation_with_messages(
+                db,
+                tenant_id=principal.tenant_id,
+                owner_oid=principal.owner_oid,
+                conversation_id=conversation_id,
+                limit=limit,
+                cursor=cursor,
+            )
+        )
+        return ConversationDetailResponse(
+            id=conversation.id,
+            title=conversation.title,
+            created_at=conversation.created_at,
+            updated_at=conversation.updated_at,
+            messages=[MessageResponse.model_validate(msg) for msg in messages],
+            next_cursor=next_cursor,
         )
 
     return app
