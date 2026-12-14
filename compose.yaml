@@ -24,6 +24,13 @@ services:
     build:
       context: ./services/api
     restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://app_runtime:${APP_RUNTIME_PASSWORD:?Set APP_RUNTIME_PASSWORD in .env}@postgres:5432/app_db
+      # Temporary local-only development principal (local development only)
+      LOCAL_DEV_PRINCIPAL: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
     healthcheck:
       test:
         [

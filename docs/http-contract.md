@@ -46,3 +46,58 @@ Logs contain `method`, `path`, `status`, and `duration_ms` with **no raw request
 ```json
 {"method": "POST", "path": "/dev/echo", "status": 200, "duration_ms": 7.21}
 ```
+
+---
+
+# Conversation API Contract (Local Development Only — T10)
+
+> **Stage Notice:** This stage is **local development only** (`LOCAL_DEV_PRINCIPAL=true` in `compose.yaml`). Real Entra JWT authentication replaces the temporary development principal in upcoming auth tickets.
+
+## `POST /v1/conversations` (Nginx: `POST /api/v1/conversations`)
+
+Optional JSON body (`title`: `1`–`100` non-blank characters; `extra="forbid"` rejects client-supplied `owner_oid` / `tenant_id`).
+
+- **Success Response (`201 Created`):**
+  ```json
+  {
+    "id": "452dac05-4dba-45a0-9b90-80ddfcf199a1",
+    "title": "Chat One",
+    "created_at": "2026-12-14T15:17:09.099290Z",
+    "updated_at": "2026-12-14T15:17:09.099290Z"
+  }
+  ```
+
+## `GET /v1/conversations?limit=20&cursor=...`
+
+`limit` `1`–`50` (default `20`). Returns caller-owned rows ordered by `(updated_at DESC, id DESC)`. Empty accounts return `200 OK`.
+
+- **Success Response (`200 OK`):**
+  ```json
+  {
+    "items": [
+      {
+        "id": "46308401-42ba-48de-bb31-c41e34081236",
+        "title": "Chat Three",
+        "created_at": "2026-12-14T15:17:09.113126Z",
+        "updated_at": "2026-12-14T15:17:09.113126Z"
+      }
+    ],
+    "next_cursor": null
+  }
+  ```
+
+## `GET /v1/conversations/{id}?limit=50&cursor=...`
+
+`limit` `1`–`100` (default `50`). Returns the caller-owned conversation plus bounded `messages` ordered by `(sequence ASC, id ASC)`, or `404` when unknown or owned by another principal.
+
+## Section 5 HTTP Error Envelope
+
+```json
+{
+  "error": {
+    "code": "not_found",
+    "message": "Conversation not found.",
+    "trace_id": "27b131357e5f4146ac3d662f663d4bcc"
+  }
+}
+```
