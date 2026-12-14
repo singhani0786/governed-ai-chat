@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="710" viewBox="0 0 1120 710">
+  <defs>
+    <style>
+      .title { font: 700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #475569; }
+      .tbl-head { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #FFFFFF; }
+      .col { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1E293B; }
+      .badge-pk { font: 700 10px -apple-system, sans-serif; fill: #92400E; }
+      .badge-fk { font: 700 10px -apple-system, sans-serif; fill: #1E40AF; }
+      .badge-uq { font: 700 10px -apple-system, sans-serif; fill: #6B21A8; }
+      .badge-ix { font: 700 10px -apple-system, sans-serif; fill: #065F46; }
+      .badge-ck { font: 700 10px -apple-system, sans-serif; fill: #9D174D; }
+      .foot { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #334155; }
+      .box-title { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0F172A; }
+      .box-text { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+      .rel-label { font: 700 11px -apple-system, sans-serif; fill: #475569; }
+    </style>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-teal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#0D9488" />
+    </marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7C3AED" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="710" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+
+  <!-- Header -->
+  <text x="44" y="48" class="title">app_db Relational Schema &amp; Constraints (T09)</text>
+  <text x="44" y="72" class="subtitle">Alembic revisions: 0001_initial -&gt; 0002_add_title | PostgreSQL 17 (app_db &amp; app_test_db)</text>
+
+  <!-- Role Pills -->
+  <rect x="740" y="28" width="160" height="44" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5" />
+  <text x="820" y="47" text-anchor="middle" class="box-title">app_migrator</text>
+  <text x="820" y="63" text-anchor="middle" class="rel-label">DDL / Alembic Owner</text>
+
+  <rect x="916" y="28" width="160" height="44" rx="8" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5" />
+  <text x="996" y="47" text-anchor="middle" class="box-title">app_runtime</text>
+  <text x="996" y="63" text-anchor="middle" class="rel-label">DML Only (No CREATE)</text>
+
+  <!-- Divider -->
+  <line x1="44" y1="92" x2="1076" y2="92" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Table 1: conversations (x=44..340, w=296, h=312) -->
+  <rect x="44" y="120" width="296" height="312" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2" />
+  <path d="M44,130 a10,10 0 0,1 10,-10 h276 a10,10 0 0,1 10,10 v32 h-296 z" fill="#1E3A8A" />
+  <text x="60" y="147" class="tbl-head">conversations</text>
+
+  <rect x="58" y="176" width="28" height="18" rx="4" fill="#FEF3C7" />
+  <text x="72" y="189" text-anchor="middle" class="badge-pk">PK</text>
+  <text x="94" y="189" class="col">id : uuid</text>
+
+  <rect x="58" y="206" width="28" height="18" rx="4" fill="#D1FAE5" />
+  <text x="72" y="219" text-anchor="middle" class="badge-ix">IX</text>
+  <text x="94" y="219" class="col">tenant_id : varchar(128)</text>
+
+  <rect x="58" y="236" width="28" height="18" rx="4" fill="#D1FAE5" />
+  <text x="72" y="249" text-anchor="middle" class="badge-ix">IX</text>
+  <text x="94" y="249" class="col">owner_oid : varchar(128)</text>
+
+  <text x="94" y="279" class="col">title : varchar(100) NULL</text>
+  <text x="94" y="309" class="col">created_at : timestamptz</text>
+  <text x="94" y="339" class="col">updated_at : timestamptz</text>
+
+  <path d="M45,388 h294 v33 a9,9 0 0,1 -9,9 h-276 a9,9 0 0,1 -9,-9 z" fill="#EFF6FF" />
+  <line x1="45" y1="388" x2="339" y2="388" stroke="#BFDBFE" stroke-width="1" />
+  <text x="60" y="413" class="foot">ix_conversations_tenant_owner</text>
+
+  <!-- Table 2: turns (x=392..724, w=332, h=312) -->
+  <rect x="392" y="120" width="332" height="312" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+  <path d="M392,130 a10,10 0 0,1 10,-10 h312 a10,10 0 0,1 10,10 v32 h-332 z" fill="#0F766E" />
+  <text x="408" y="147" class="tbl-head">turns</text>
+
+  <rect x="406" y="176" width="28" height="18" rx="4" fill="#FEF3C7" />
+  <text x="420" y="189" text-anchor="middle" class="badge-pk">PK</text>
+  <text x="442" y="189" class="col">id : uuid</text>
+
+  <rect x="406" y="206" width="28" height="18" rx="4" fill="#DBEAFE" />
+  <text x="420" y="219" text-anchor="middle" class="badge-fk">FK</text>
+  <text x="442" y="219" class="col">conversation_id : uuid</text>
+
+  <rect x="406" y="236" width="28" height="18" rx="4" fill="#F3E8FF" />
+  <text x="420" y="249" text-anchor="middle" class="badge-uq">UQ</text>
+  <text x="442" y="249" class="col">tenant_id : varchar(128)</text>
+
+  <rect x="406" y="266" width="28" height="18" rx="4" fill="#F3E8FF" />
+  <text x="420" y="279" text-anchor="middle" class="badge-uq">UQ</text>
+  <text x="442" y="279" class="col">owner_oid : varchar(128)</text>
+
+  <rect x="406" y="296" width="28" height="18" rx="4" fill="#F3E8FF" />
+  <text x="420" y="309" text-anchor="middle" class="badge-uq">UQ</text>
+  <text x="442" y="309" class="col">client_request_id : varchar</text>
+
+  <rect x="406" y="326" width="28" height="18" rx="4" fill="#FCE7F3" />
+  <text x="420" y="339" text-anchor="middle" class="badge-ck">CK</text>
+  <text x="442" y="339" class="col">status : running|completed|failed</text>
+
+  <path d="M393,388 h330 v33 a9,9 0 0,1 -9,9 h-312 a9,9 0 0,1 -9,-9 z" fill="#F0FDFA" />
+  <line x1="393" y1="388" x2="723" y2="388" stroke="#99F6E4" stroke-width="1" />
+  <text x="408" y="413" class="foot">uq_turns_owner_conversation_request</text>
+
+  <!-- Table 3: messages (x=776..1076, w=300, h=312) -->
+  <rect x="776" y="120" width="300" height="312" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2" />
+  <path d="M776,130 a10,10 0 0,1 10,-10 h280 a10,10 0 0,1 10,10 v32 h-300 z" fill="#6D28D9" />
+  <text x="792" y="147" class="tbl-head">messages</text>
+
+  <rect x="790" y="176" width="28" height="18" rx="4" fill="#FEF3C7" />
+  <text x="804" y="189" text-anchor="middle" class="badge-pk">PK</text>
+  <text x="826" y="189" class="col">id : uuid</text>
+
+  <rect x="790" y="206" width="28" height="18" rx="4" fill="#DBEAFE" />
+  <text x="804" y="219" text-anchor="middle" class="badge-fk">FK</text>
+  <text x="826" y="219" class="col">conversation_id : uuid</text>
+
+  <rect x="790" y="236" width="28" height="18" rx="4" fill="#DBEAFE" />
+  <text x="804" y="249" text-anchor="middle" class="badge-fk">FK</text>
+  <text x="826" y="249" class="col">turn_id : uuid</text>
+
+  <text x="826" y="279" class="col">role : varchar</text>
+  <text x="826" y="309" class="col">content : text</text>
+
+  <rect x="790" y="326" width="28" height="18" rx="4" fill="#F3E8FF" />
+  <text x="804" y="339" text-anchor="middle" class="badge-uq">UQ</text>
+  <text x="826" y="339" class="col">sequence : int</text>
+
+  <text x="826" y="369" class="col">created_at : timestamptz</text>
+
+  <path d="M777,388 h298 v33 a9,9 0 0,1 -9,9 h-280 a9,9 0 0,1 -9,-9 z" fill="#F5F3FF" />
+  <line x1="777" y1="388" x2="1075" y2="388" stroke="#DDD6FE" stroke-width="1" />
+  <text x="792" y="413" class="foot">uq_messages_conversation_sequence</text>
+
+  <!-- Relationship Arrows -->
+  <!-- conversations.id -> turns.conversation_id -->
+  <path d="M 340 185 L 366 185 L 366 215 L 388 215" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+  <text x="366" y="175" text-anchor="middle" class="rel-label">1 : N</text>
+
+  <!-- turns.id -> messages.turn_id -->
+  <path d="M 724 185 L 750 185 L 750 245 L 772 245" fill="none" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+  <text x="750" y="175" text-anchor="middle" class="rel-label">1 : N</text>
+
+  <!-- conversations.id -> messages.conversation_id (routed cleanly below tables) -->
+  <path d="M 192 432 L 192 472 L 926 472 L 926 436" fill="none" stroke="#7C3AED" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-purple)" />
+  <rect x="444" y="460" width="232" height="22" rx="6" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1" />
+  <text x="560" y="475" text-anchor="middle" class="rel-label">FK conversation_id -&gt; conversations.id (1 : N)</text>
+
+  <!-- Bottom Summary Cards -->
+  <rect x="44" y="512" width="500" height="162" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="64" y="540" class="box-title">Versioned Migrations (Alembic)</text>
+  <text x="64" y="566" class="box-text">• 0001_initial: Creates conversations, turns, messages + FKs &amp; constraints</text>
+  <text x="64" y="590" class="box-text">• 0002_add_title: Adds nullable conversations.title without losing rows</text>
+  <text x="64" y="614" class="box-text">• Idempotent: Re-running alembic upgrade head makes no destructive change</text>
+  <text x="64" y="638" class="box-text">• Integrity: Invalid FKs &amp; duplicate client_request_id rejected by Postgres</text>
+
+  <rect x="576" y="512" width="500" height="162" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="596" y="540" class="box-title">Access Control &amp; Verification (13 Passed)</text>
+  <text x="596" y="566" class="box-text">• app_migrator runs DDL migrations; app_runtime is DML-only (no CREATE)</text>
+  <text x="596" y="590" class="box-text">• Separate app_test_db verifies upgrade survival, FK, unique, &amp; role checks</text>
+  <text x="596" y="614" class="box-text">• Cross-DB CONNECT revoked (app_runtime cannot read tools_db)</text>
+  <text x="596" y="638" class="box-text">• CI runs ruff + pytest cleanly when DB test env vars are unset</text>
+</svg>
