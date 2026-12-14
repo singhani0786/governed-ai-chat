@@ -9,8 +9,9 @@ RUN pip install --no-cache-dir uv \
     && addgroup --system app \
     && adduser --system --ingroup app app
 
-COPY pyproject.toml uv.lock .python-version README.md ./
+COPY pyproject.toml uv.lock .python-version README.md alembic.ini ./
 COPY src ./src
+COPY alembic ./alembic
 
 RUN uv sync --locked --no-dev --no-editable \
     && chown -R app:app /app
