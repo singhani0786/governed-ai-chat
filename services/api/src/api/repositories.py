@@ -2,12 +2,12 @@ import base64
 import binascii
 import json
 import uuid
-from datetime import datetime
+from datetime import UTC, datetime
 
-from sqlalchemy import select, tuple_
+from sqlalchemy import func, select, tuple_
 from sqlalchemy.orm import Session
 
-from api.models import Conversation, Message
+from api.models import Conversation, Message, Turn
 from api.schemas import ApiError
 
 
@@ -158,3 +158,105 @@ def get_conversation_with_messages(
         else None
     )
     return conversation, messages, next_cursor
+
+
+def create_fixture_turn_and_messages(
+    db: Session,
+    *,
+    tenant_id: str,
+    owner_oid: str,
+    conversation_id: uuid.UUID,
+    client_request_id: uuid.UUID,
+    text: str,
+    trace_id: str,
+) -> tuple[Turn, Message]:
+    conv_stmt = select(Conversation).where(
+        Conversation.id == conversation_id,
+        Conversation.tenant_id == tenant_id,
+        Conversation.owner_oid == owner_oid,
+    )
+    conversation = db.scalars(conv_stmt).first()
+    if conversation is None:
+        raise ApiError(
+            status_code=404,
+            code="not_found",
+            message="Conversation not found.",
+        )
+
+    existing_turn = db.scalars(
+        select(Turn).where(
+            Turn.tenant_id == tenant_id,
+            Turn.owner_oid == owner_oid,
+            Turn.conversation_id == conversation.id,
+            Turn.client_request_id == client_request_id,
+        )
+    ).first()
+    if existing_turn is not None:
+        if existing_turn.status == "running":
+            raise ApiError(
+                status_code=409,
+                code="turn_in_progress",
+                message="Turn is already in progress.",
+            )
+        if existing_turn.status == "failed":
+            raise ApiError(
+                status_code=409,
+                code="turn_failed",
+                message="Turn failed previously; retry with a new request ID.",
+            )
+        reply = db.scalars(
+            select(Message).where(
+                Message.turn_id == existing_turn.id,
+                Message.role == "assistant",
+            )
+        ).first()
+        if reply is None:
+            raise ApiError(
+                status_code=503,
+                code="turn_incomplete",
+                message="Recorded turn reply is unavailable.",
+            )
+        return existing_turn, reply
+
+    max_seq = (
+        db.scalar(
+            select(func.coalesce(func.max(Message.sequence), 0)).where(
+                Message.conversation_id == conversation.id
+            )
+        )
+        or 0
+    )
+
+    now = datetime.now(UTC)
+    turn = Turn(
+        conversation_id=conversation.id,
+        tenant_id=tenant_id,
+        owner_oid=owner_oid,
+        client_request_id=client_request_id,
+        status="completed",
+        trace_id=trace_id,
+        completed_at=now,
+    )
+    db.add(turn)
+    db.flush()
+
+    user_msg = Message(
+        conversation_id=conversation.id,
+        turn_id=turn.id,
+        role="user",
+        content=text,
+        sequence=max_seq + 1,
+    )
+    assistant_msg = Message(
+        conversation_id=conversation.id,
+        turn_id=turn.id,
+        role="assistant",
+        content=f"[Fixture reply] Received: {text}",
+        sequence=max_seq + 2,
+    )
+    conversation.updated_at = now
+    db.add_all([user_msg, assistant_msg])
+    db.commit()
+    db.refresh(turn)
+    db.refresh(assistant_msg)
+    return turn, assistant_msg

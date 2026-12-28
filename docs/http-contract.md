@@ -101,3 +101,36 @@ Optional JSON body (`title`: `1`–`100` non-blank characters; `extra="forbid"` 
   }
 }
 ```
+
+
+
+## `POST /v1/conversations/{id}/messages` (Deterministic Fixture — T11)
+
+Accepts `text` (`1`–`4000` non-blank characters) and `client_request_id` UUID (`extra="forbid"`). Stores both the user message and a clearly labeled `[Fixture reply]` assistant message inside a completed `Turn`. Replaying the same `client_request_id` returns the existing turn without duplicating messages.
+
+- **Request:**
+  ```json
+  {
+    "text": "Hello fixture",
+    "client_request_id": "2c8d3540-2b3b-4c6f-b2f5-f8a484003a19"
+  }
+  ```
+
+- **Success Response (`200 OK`):**
+  ```json
+  {
+    "conversation_id": "452dac05-4dba-45a0-9b90-80ddfcf199a1",
+    "turn_id": "a9c1f63d-1f45-4c0a-b071-14ec7a8321b4",
+    "status": "completed",
+    "message": {
+      "id": "e1b3794e-3a72-4a2b-9f0c-221f81d18a99",
+      "turn_id": "a9c1f63d-1f45-4c0a-b071-14ec7a8321b4",
+      "role": "assistant",
+      "content": "[Fixture reply] Received: Hello fixture",
+      "sequence": 2,
+      "created_at": "2026-12-17T08:10:00Z"
+    },
+    "citations": [],
+    "tool_calls": [],
+    "trace_id": "9f10b7b6c8e04e32a17f53c1b2994410"
+  }
