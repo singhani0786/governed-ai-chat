@@ -20,7 +20,9 @@ from api.schemas import (
     ConversationListResponse,
     ConversationResponse,
     CreateConversationRequest,
+    CreateMessageRequest,
     MessageResponse,
+    SendMessageResponse,
 )
 
 logger = logging.getLogger("api.access")
@@ -177,6 +179,36 @@ def create_app() -> FastAPI:
             updated_at=conversation.updated_at,
             messages=[MessageResponse.model_validate(msg) for msg in messages],
             next_cursor=next_cursor,
+        )
+
+    @app.post(
+        "/v1/conversations/{conversation_id}/messages",
+        response_model=SendMessageResponse,
+    )
+    def send_message(
+        conversation_id: uuid.UUID,
+        payload: CreateMessageRequest,
+        principal: Annotated[Principal, Depends(get_current_principal)],
+        db: Annotated[Session, Depends(get_db)],
+    ) -> SendMessageResponse:
+        trace_id = uuid.uuid4().hex
+        turn, reply = repositories.create_fixture_turn_and_messages(
+            db,
+            tenant_id=principal.tenant_id,
+            owner_oid=principal.owner_oid,
+            conversation_id=conversation_id,
+            client_request_id=payload.client_request_id,
+            text=payload.text,
+            trace_id=trace_id,
+        )
+        return SendMessageResponse(
+            conversation_id=conversation_id,
+            turn_id=turn.id,
+            status=turn.status,
+            message=MessageResponse.model_validate(reply),
+            citations=[],
+            tool_calls=[],
+            trace_id=turn.trace_id or trace_id,
         )
 
     return app

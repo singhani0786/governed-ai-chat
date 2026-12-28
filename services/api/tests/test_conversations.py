@@ -295,3 +295,112 @@ def test_get_conversation_paginates_messages(
     body2 = page2.json()
     assert [m["sequence"] for m in body2["messages"]] == [3]
     assert body2["next_cursor"] is None
+
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"text": "   ", "client_request_id": str(uuid.uuid4())},
+        {
+            "text": "hello",
+            "client_request_id": str(uuid.uuid4()),
+            "owner_oid": "attacker",
+        },
+    ],
+)
+def test_send_message_rejects_blank_or_invalid_payload(
+    monkeypatch: pytest.MonkeyPatch,
+    payload: dict[str, object],
+) -> None:
+    monkeypatch.setenv("LOCAL_DEV_PRINCIPAL", "true")
+    client = _unit_client()
+
+    response = client.post(
+        f"/v1/conversations/{uuid.uuid4()}/messages",
+        json=payload,
+    )
+    assert response.status_code == 422
+
+
+@requires_db
+def test_send_message_persists_user_and_fixture_reply(
+    monkeypatch: pytest.MonkeyPatch,
+    db_env: str,
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", db_env)
+    client = _client_for_principal("tenant-t11", f"msg-user-{uuid.uuid4().hex}")
+
+    conv_resp = client.post("/v1/conversations", json={"title": "Fixture chat"})
+    assert conv_resp.status_code == 201
+    conv_id = conv_resp.json()["id"]
+
+    req_id = str(uuid.uuid4())
+    msg_resp = client.post(
+        f"/v1/conversations/{conv_id}/messages",
+        json={"text": "Hello fixture", "client_request_id": req_id},
+    )
+    assert msg_resp.status_code == 200
+    body = msg_resp.json()
+    assert body["conversation_id"] == conv_id
+    assert body["status"] == "completed"
+    assert body["citations"] == []
+    assert body["tool_calls"] == []
+    assert body["message"]["role"] == "assistant"
+    assert "[Fixture reply]" in body["message"]["content"]
+    assert "Hello fixture" in body["message"]["content"]
+
+    detail = client.get(f"/v1/conversations/{conv_id}")
+    assert detail.status_code == 200
+    messages = detail.json()["messages"]
+    assert len(messages) == 2
+    assert messages[0]["role"] == "user"
+    assert messages[0]["content"] == "Hello fixture"
+    assert messages[1]["role"] == "assistant"
+    assert messages[1]["id"] == body["message"]["id"]
+
+
+@requires_db
+def test_send_message_idempotent_replay_does_not_duplicate(
+    monkeypatch: pytest.MonkeyPatch,
+    db_env: str,
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", db_env)
+    client = _client_for_principal("tenant-t11", f"replay-{uuid.uuid4().hex}")
+
+    conv_id = client.post("/v1/conversations", json={"title": "Replay"}).json()["id"]
+    req_id = str(uuid.uuid4())
+
+    first = client.post(
+        f"/v1/conversations/{conv_id}/messages",
+        json={"text": "Ping", "client_request_id": req_id},
+    )
+    second = client.post(
+        f"/v1/conversations/{conv_id}/messages",
+        json={"text": "Ping", "client_request_id": req_id},
+    )
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert first.json()["turn_id"] == second.json()["turn_id"]
+    assert first.json()["message"]["id"] == second.json()["message"]["id"]
+
+    messages = client.get(f"/v1/conversations/{conv_id}").json()["messages"]
+    assert len(messages) == 2
+
+
+@requires_db
+def test_send_message_to_unknown_or_other_owner_returns_404(
+    monkeypatch: pytest.MonkeyPatch,
+    db_env: str,
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", db_env)
+    owner_a = _client_for_principal("tenant-t11", f"a-{uuid.uuid4().hex}")
+    owner_b = _client_for_principal("tenant-t11", f"b-{uuid.uuid4().hex}")
+
+    conv_id = owner_a.post("/v1/conversations", json={"title": "Private"}).json()["id"]
+    payload = {"text": "Sneak in", "client_request_id": str(uuid.uuid4())}
+
+    unknown = owner_a.post(f"/v1/conversations/{uuid.uuid4()}/messages", json=payload)
+    other = owner_b.post(f"/v1/conversations/{conv_id}/messages", json=payload)
+    assert unknown.status_code == 404
+    assert other.status_code == 404
