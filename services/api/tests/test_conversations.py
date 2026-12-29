@@ -1,13 +1,16 @@
 import os
 import subprocess
+import threading
 import uuid
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
+from api import repositories
 from api.db import get_db
 from api.main import create_app
 from api.models import Message, Turn
@@ -404,3 +407,152 @@ def test_send_message_to_unknown_or_other_owner_returns_404(
     other = owner_b.post(f"/v1/conversations/{conv_id}/messages", json=payload)
     assert unknown.status_code == 404
     assert other.status_code == 404
+
+
+
+@requires_db
+def test_replay_completed_request_does_not_reinvoke_reply_fn(
+    monkeypatch: pytest.MonkeyPatch,
+    db_env: str,
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", db_env)
+    calls: list[str] = []
+
+    def spy_reply(text: str) -> str:
+        calls.append(text)
+        return f"[Fixture reply] Spy: {text}"
+
+    monkeypatch.setattr(repositories, "generate_fixture_reply", spy_reply)
+    client = _client_for_principal("tenant-t12", f"replay-spy-{uuid.uuid4().hex}")
+
+    conv_id = client.post("/v1/conversations", json={"title": "Spy replay"}).json()["id"]
+    req_id = str(uuid.uuid4())
+
+    first = client.post(
+        f"/v1/conversations/{conv_id}/messages",
+        json={"text": "Hello once", "client_request_id": req_id},
+    )
+    second = client.post(
+        f"/v1/conversations/{conv_id}/messages",
+        json={"text": "Hello once", "client_request_id": req_id},
+    )
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert first.json()["message"]["id"] == second.json()["message"]["id"]
+    assert len(calls) == 1
+    assert len(client.get(f"/v1/conversations/{conv_id}").json()["messages"]) == 2
+
+
+@requires_db
+def test_simultaneous_requests_same_id_create_one_turn_and_409(
+    monkeypatch: pytest.MonkeyPatch,
+    db_env: str,
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", db_env)
+    started = threading.Event()
+    release = threading.Event()
+    calls: list[str] = []
+
+    def slow_reply(text: str) -> str:
+        calls.append(text)
+        started.set()
+        release.wait(timeout=5)
+        return f"[Fixture reply] Slow: {text}"
+
+    monkeypatch.setattr(repositories, "generate_fixture_reply", slow_reply)
+    tenant = "tenant-t12"
+    owner = f"race-{uuid.uuid4().hex}"
+    setup_client = _client_for_principal(tenant, owner)
+    conv_id = setup_client.post("/v1/conversations", json={"title": "Race"}).json()["id"]
+    req_id = str(uuid.uuid4())
+
+    def send_once() -> int:
+        c = _client_for_principal(tenant, owner)
+        resp = c.post(
+            f"/v1/conversations/{conv_id}/messages",
+            json={"text": "Concurrent", "client_request_id": req_id},
+        )
+        return resp.status_code
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        future1 = pool.submit(send_once)
+        assert started.wait(timeout=5)
+        future2 = pool.submit(send_once)
+        status2 = future2.result(timeout=5)
+        release.set()
+        status1 = future1.result(timeout=5)
+
+    assert status1 == 200
+    assert status2 == 409
+    assert len(calls) == 1
+    assert len(setup_client.get(f"/v1/conversations/{conv_id}").json()["messages"]) == 2
+
+
+@requires_db
+def test_failed_turn_has_explicit_status_and_no_invented_answer(
+    monkeypatch: pytest.MonkeyPatch,
+    db_env: str,
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", db_env)
+
+    def failing_reply(_text: str) -> str:
+        raise RuntimeError("simulated reply outage")
+
+    monkeypatch.setattr(repositories, "generate_fixture_reply", failing_reply)
+    tenant = "tenant-t12"
+    owner = f"fail-{uuid.uuid4().hex}"
+    client = _client_for_principal(tenant, owner)
+    conv_id = client.post("/v1/conversations", json={"title": "Failure"}).json()["id"]
+    req_id = str(uuid.uuid4())
+
+    failed = client.post(
+        f"/v1/conversations/{conv_id}/messages",
+        json={"text": "Will fail", "client_request_id": req_id},
+    )
+    assert failed.status_code == 503
+    assert failed.json()["error"]["code"] == "reply_failed"
+
+    detail = client.get(f"/v1/conversations/{conv_id}")
+    assert detail.status_code == 200
+    assert detail.json()["messages"] == []
+
+    engine = create_engine(db_env)
+    with Session(engine) as session:
+        turn_row = session.query(Turn).filter(
+            Turn.conversation_id == uuid.UUID(conv_id),
+            Turn.client_request_id == uuid.UUID(req_id),
+        ).one()
+        assert turn_row.status == "failed"
+        assert turn_row.failure_code == "reply_failed"
+        turn_id = turn_row.id
+
+    turn_resp = client.get(f"/v1/conversations/{conv_id}/turns/{turn_id}")
+    assert turn_resp.status_code == 200
+    assert turn_resp.json()["status"] == "failed"
+    assert turn_resp.json()["failure_code"] == "reply_failed"
+
+    replay_failed = client.post(
+        f"/v1/conversations/{conv_id}/messages",
+        json={"text": "Will fail", "client_request_id": req_id},
+    )
+    assert replay_failed.status_code == 409
+    assert replay_failed.json()["error"]["code"] == "turn_failed"
+
+
+@requires_db
+def test_get_turn_status_unknown_or_other_owner_returns_404(
+    monkeypatch: pytest.MonkeyPatch,
+    db_env: str,
+) -> None:
+    monkeypatch.setenv("DATABASE_URL", db_env)
+    owner_a = _client_for_principal("tenant-t12", f"ta-{uuid.uuid4().hex}")
+    owner_b = _client_for_principal("tenant-t12", f"tb-{uuid.uuid4().hex}")
+
+    conv_id = owner_a.post("/v1/conversations", json={"title": "Owned"}).json()["id"]
+    turn_id = owner_a.post(
+        f"/v1/conversations/{conv_id}/messages",
+        json={"text": "Hi", "client_request_id": str(uuid.uuid4())},
+    ).json()["turn_id"]
+
+    assert owner_a.get(f"/v1/conversations/{conv_id}/turns/{turn_id}").status_code == 200
+    assert owner_b.get(f"/v1/conversations/{conv_id}/turns/{turn_id}").status_code == 404

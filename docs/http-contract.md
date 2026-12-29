@@ -134,3 +134,13 @@ Accepts `text` (`1`–`4000` non-blank characters) and `client_request_id` UUID 
     "tool_calls": [],
     "trace_id": "9f10b7b6c8e04e32a17f53c1b2994410"
   }
+  ```
+
+## `GET /v1/conversations/{id}/turns/{turn_id}` & Duplicate / Retry Rules (T12)
+
+Returns the explicit turn status (`running`, `completed`, or `failed`), optional `failure_code`, `trace_id`, and timestamps for a caller-owned conversation (`404` otherwise).
+
+### Duplicate & Failed-Turn Retry Behavior
+- **Completed replay (same `client_request_id`):** Returns the recorded `200 OK` response without re-running reply generation or inserting duplicate messages.
+- **Concurrent in-flight duplicate (`status="running"`):** Returns **`409 Conflict`** (`error.code = "turn_in_progress"`). Only one `Turn` row is created.
+- **Failed turn (`status="failed"`):** Reply failure records `status = "failed"` and `failure_code = "reply_failed"` (`503`) with **no invented assistant message**. Replaying the old `client_request_id` returns **`409 Conflict`** (`error.code = "turn_failed"`); retrying requires a **new** `client_request_id` UUID.

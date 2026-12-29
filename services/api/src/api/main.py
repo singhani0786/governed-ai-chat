@@ -23,6 +23,7 @@ from api.schemas import (
     CreateMessageRequest,
     MessageResponse,
     SendMessageResponse,
+    TurnResponse,
 )
 
 logger = logging.getLogger("api.access")
@@ -210,6 +211,25 @@ def create_app() -> FastAPI:
             tool_calls=[],
             trace_id=turn.trace_id or trace_id,
         )
+
+    @app.get(
+        "/v1/conversations/{conversation_id}/turns/{turn_id}",
+        response_model=TurnResponse,
+    )
+    def get_turn_status(
+        conversation_id: uuid.UUID,
+        turn_id: uuid.UUID,
+        principal: Annotated[Principal, Depends(get_current_principal)],
+        db: Annotated[Session, Depends(get_db)],
+    ) -> TurnResponse:
+        turn = repositories.get_turn(
+            db,
+            tenant_id=principal.tenant_id,
+            owner_oid=principal.owner_oid,
+            conversation_id=conversation_id,
+            turn_id=turn_id,
+        )
+        return TurnResponse.model_validate(turn)
 
     return app
 

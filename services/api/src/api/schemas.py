@@ -114,3 +114,16 @@ class SendMessageResponse(BaseModel):
     citations: list[CitationResponse]
     tool_calls: list[ToolCallSummaryResponse]
     trace_id: str
+
+
+
+class TurnResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    conversation_id: uuid.UUID
+    status: str
+    failure_code: str | None
+    trace_id: str | None
+    created_at: datetime
+    completed_at: datetime | None
