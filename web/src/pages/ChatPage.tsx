@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
+  ChatApiError,
   createConversation,
   getConversation,
   listConversations,
@@ -23,6 +25,9 @@ function getErrorText(err: unknown): string {
 }
 
 export function ChatPage() {
+  const [, setSearchParams] = useSearchParams();
+  const inFlightRef = useRef(false);
+
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [loadingList, setLoadingList] = useState(true);
@@ -67,6 +72,8 @@ export function ChatPage() {
 
   useEffect(() => {
     let cancelled = false;
+    const requestedId = new URLSearchParams(window.location.search).get('c');
+
     listConversations()
       .then((data) => {
         if (cancelled) {
@@ -74,9 +81,13 @@ export function ChatPage() {
         }
         setConversations(data.items);
         if (data.items.length > 0) {
-          const firstId = data.items[0].id;
-          setSelectedId(firstId);
-          void loadMessages(firstId);
+          const matched = requestedId
+            ? data.items.find((item) => item.id === requestedId)
+            : undefined;
+          const initialId = matched ? matched.id : data.items[0].id;
+          setSelectedId(initialId);
+          setSearchParams({ c: initialId }, { replace: true });
+          void loadMessages(initialId);
         }
       })
       .catch((err: unknown) => {
@@ -92,17 +103,21 @@ export function ChatPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [setSearchParams]);
 
   function handleSelectConversation(conversationId: string) {
+    if (sending || inFlightRef.current) {
+      return;
+    }
     setSelectedId(conversationId);
+    setSearchParams({ c: conversationId }, { replace: true });
     setSendError(null);
     setPendingTurn(null);
     void loadMessages(conversationId);
   }
 
   async function handleNewConversation() {
-    if (creatingChat) {
+    if (creatingChat || sending || inFlightRef.current) {
       return;
     }
     setCreatingChat(true);
@@ -112,6 +127,7 @@ export function ChatPage() {
       const created = await createConversation(title);
       setConversations((prev) => [created, ...prev]);
       setSelectedId(created.id);
+      setSearchParams({ c: created.id }, { replace: true });
       setMessages([]);
       setLoadError(null);
       setSendError(null);
@@ -125,10 +141,11 @@ export function ChatPage() {
 
   async function submitMessage() {
     const trimmed = draft.trim();
-    if (!selectedId || !trimmed || sending) {
+    if (!selectedId || !trimmed || sending || inFlightRef.current) {
       return;
     }
 
+    inFlightRef.current = true;
     const requestId =
       pendingTurn &&
       pendingTurn.conversationId === selectedId &&
@@ -164,8 +181,16 @@ export function ChatPage() {
       setDraft('');
       setPendingTurn(null);
     } catch (err) {
+      if (
+        err instanceof ChatApiError &&
+        (err.code === 'reply_failed' || err.code === 'turn_failed')
+      ) {
+        // Recorded failed turns require a fresh client_request_id on retry.
+        setPendingTurn(null);
+      }
       setSendError(getErrorText(err));
     } finally {
+      inFlightRef.current = false;
       setSending(false);
     }
   }
@@ -205,7 +230,7 @@ export function ChatPage() {
                 type="button"
                 className="btn-primary btn-full"
                 onClick={() => void handleNewConversation()}
-                disabled={creatingChat}
+                disabled={creatingChat || sending}
               >
                 {creatingChat ? 'Creating...' : '+ New chat'}
               </button>
@@ -241,6 +266,7 @@ export function ChatPage() {
                       type="button"
                       className="conv-item"
                       aria-current={conv.id === selectedId ? 'true' : undefined}
+                      disabled={sending}
                       onClick={() => handleSelectConversation(conv.id)}
                     >
                       {conv.title ?? 'Untitled chat'}
