@@ -1,3 +1,5 @@
+import { getRuntimeConfig } from '../config/runtimeConfig';
+
 export type Conversation = {
   id: string;
   title: string | null;
@@ -96,15 +98,19 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T;
 }
 
+function apiBase(): string {
+  return getRuntimeConfig().apiBaseUrl;
+}
+
 export function listConversations(limit = 20): Promise<ConversationListResponse> {
   return requestJson<ConversationListResponse>(
-    `/api/v1/conversations?limit=${limit}`,
+    `${apiBase()}/v1/conversations?limit=${limit}`,
   );
 }
 
 export function createConversation(title?: string): Promise<Conversation> {
   const payload = title ? { title } : {};
-  return requestJson<Conversation>('/api/v1/conversations', {
+  return requestJson<Conversation>(`${apiBase()}/v1/conversations`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -116,7 +122,7 @@ export function getConversation(
   limit = 50,
 ): Promise<ConversationDetailResponse> {
   return requestJson<ConversationDetailResponse>(
-    `/api/v1/conversations/${conversationId}?limit=${limit}`,
+    `${apiBase()}/v1/conversations/${conversationId}?limit=${limit}`,
   );
 }
 
@@ -126,7 +132,7 @@ export function sendMessage(
   clientRequestId: string,
 ): Promise<SendMessageResponse> {
   return requestJson<SendMessageResponse>(
-    `/api/v1/conversations/${conversationId}/messages`,
+    `${apiBase()}/v1/conversations/${conversationId}/messages`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
