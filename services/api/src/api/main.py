@@ -2,16 +2,19 @@ import json
 import logging
 import time
 import uuid
+from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import Body, Depends, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from api import repositories
+from api.config import load_public_http_settings, load_settings
 from api.db import get_db
 from api.principal import Principal, get_current_principal
 from api.schemas import (
@@ -66,7 +69,23 @@ def _error_response(status_code: int, code: str, message: str) -> JSONResponse:
 
 def create_app() -> FastAPI:
     """Create and configure the FastAPI application."""
-    app = FastAPI(title="API Service")
+    public_settings = load_public_http_settings()
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        # Validate all required runtime secrets and settings before accepting traffic.
+        _app.state.settings = load_settings()
+        yield
+
+    app = FastAPI(title=public_settings.app_display_name, lifespan=lifespan)
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=public_settings.cors_allow_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
 
     @app.exception_handler(ApiError)
     async def handle_api_error(_request: Request, exc: ApiError) -> JSONResponse:
@@ -106,6 +125,13 @@ def create_app() -> FastAPI:
     @app.get("/health/live")
     def health_live() -> dict[str, str]:
         return {"status": "ok", "service": "api"}
+
+    @app.get("/v1/public-info")
+    def public_info() -> dict[str, str]:
+        return {
+            "display_name": public_settings.app_display_name,
+            "auth_mode": public_settings.auth_mode,
+        }
 
     @app.post("/dev/echo", response_model=EchoResponse)
     def dev_echo(payload: EchoRequest) -> EchoResponse:

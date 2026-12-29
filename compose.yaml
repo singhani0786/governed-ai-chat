@@ -26,6 +26,9 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql+psycopg://app_runtime:${APP_RUNTIME_PASSWORD:?Set APP_RUNTIME_PASSWORD in .env}@postgres:5432/app_db
+      AUTH_MODE: ${AUTH_MODE:-local_dev}
+      APP_DISPLAY_NAME: ${APP_DISPLAY_NAME:-Workspace Chat API}
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-}
       # Temporary local-only development principal (local development only)
       LOCAL_DEV_PRINCIPAL: "true"
     depends_on:
@@ -50,6 +53,8 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:8080"
+    volumes:
+      - ./web/public/config.json:/usr/share/nginx/html/config.json:ro
     depends_on:
       api:
         condition: service_healthy
