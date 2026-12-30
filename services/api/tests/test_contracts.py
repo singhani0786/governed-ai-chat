@@ -25,7 +25,6 @@ requires_db = pytest.mark.skipif(
     reason="TEST_MIGRATION_URL and TEST_RUNTIME_URL not set",
 )
 
-
 class _BrokenSession:
     def execute(self, _stmt: object) -> None:
         raise OperationalError(
@@ -36,12 +35,16 @@ class _BrokenSession:
             ),
         )
 
+    def scalars(self, _stmt: object) -> None:
+        self.execute(_stmt)
+
 
 def _broken_db() -> Iterator[_BrokenSession]:
     yield _BrokenSession()
 
 
 def _assert_error_envelope(response, expected_status: int, expected_code: str) -> str:
+
     assert response.status_code == expected_status
     parsed = ErrorResponse.model_validate(response.json())
     assert parsed.error.code == expected_code
@@ -143,11 +146,12 @@ def test_end_to_end_contract_create_list_message_duplicate_and_outage(
         with Session(engine, expire_on_commit=False) as session:
             yield session
 
+    owner_oid = f"user-{uuid.uuid4().hex}"
     app = create_app()
     app.dependency_overrides[get_db] = _override_db
     app.dependency_overrides[get_current_principal] = lambda: Principal(
         tenant_id="tenant-contract",
-        owner_oid=f"user-{uuid.uuid4().hex}",
+        owner_oid=owner_oid,
     )
     client = TestClient(app)
 
