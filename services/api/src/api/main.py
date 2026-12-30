@@ -10,12 +10,13 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from api import repositories
 from api.config import load_public_http_settings, load_settings
-from api.db import get_db
+from api.db import check_database_ready, get_db
 from api.principal import Principal, get_current_principal
 from api.schemas import (
     ApiError,
@@ -37,6 +38,18 @@ if not logger.handlers:
     logger.setLevel(logging.INFO)
     logger.propagate = False
 
+_HTTP_STATUS_CODES: dict[int, str] = {
+    400: "bad_request",
+    401: "unauthorized",
+    403: "forbidden",
+    404: "not_found",
+    409: "conflict",
+    413: "payload_too_large",
+    422: "validation_error",
+    429: "rate_limited",
+    503: "service_unavailable",
+}
+
 
 class EchoRequest(BaseModel):
     text: str = Field(min_length=1, max_length=4000)
@@ -54,14 +67,34 @@ class EchoResponse(BaseModel):
     request_id: str
 
 
-def _error_response(status_code: int, code: str, message: str) -> JSONResponse:
+def _get_trace_id(request: Request) -> str:
+    trace_id = getattr(request.state, "trace_id", None)
+    if isinstance(trace_id, str) and trace_id:
+        return trace_id
+    trace_id = uuid.uuid4().hex
+    request.state.trace_id = trace_id
+    return trace_id
+
+
+def _error_response(
+    request: Request,
+    status_code: int,
+    code: str,
+    message: str,
+    *,
+    error_type: str | None = None,
+) -> JSONResponse:
+    trace_id = _get_trace_id(request)
+    request.state.error_code = code
+    if error_type is not None:
+        request.state.error_type = error_type
     return JSONResponse(
         status_code=status_code,
         content={
             "error": {
                 "code": code,
                 "message": message,
-                "trace_id": uuid.uuid4().hex,
+                "trace_id": trace_id,
             }
         },
     )
@@ -88,43 +121,123 @@ def create_app() -> FastAPI:
     )
 
     @app.exception_handler(ApiError)
-    async def handle_api_error(_request: Request, exc: ApiError) -> JSONResponse:
-        return _error_response(exc.status_code, exc.code, exc.message)
+    async def handle_api_error(request: Request, exc: ApiError) -> JSONResponse:
+        return _error_response(
+            request,
+            exc.status_code,
+            exc.code,
+            exc.message,
+            error_type=getattr(request.state, "error_type", None),
+        )
 
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(
-        _request: Request, _exc: RequestValidationError
+        request: Request, _exc: RequestValidationError
     ) -> JSONResponse:
         return _error_response(
+            request,
             422,
             "validation_error",
             "Invalid request parameters or payload.",
+            error_type="RequestValidationError",
         )
 
     @app.exception_handler(StarletteHTTPException)
     async def handle_http_exception(
-        _request: Request, exc: StarletteHTTPException
+        request: Request, exc: StarletteHTTPException
     ) -> JSONResponse:
-        code = "not_found" if exc.status_code == 404 else "http_error"
-        return _error_response(exc.status_code, code, str(exc.detail))
+        code = _HTTP_STATUS_CODES.get(exc.status_code, "http_error")
+        return _error_response(
+            request,
+            exc.status_code,
+            code,
+            str(exc.detail),
+            error_type=type(exc).__name__,
+        )
+
+    @app.exception_handler(SQLAlchemyError)
+    async def handle_database_error(
+        request: Request, exc: SQLAlchemyError
+    ) -> JSONResponse:
+        return _error_response(
+            request,
+            503,
+            "database_unavailable",
+            "Database is unavailable. Please try again shortly.",
+            error_type=type(exc).__name__,
+        )
+
+    @app.exception_handler(Exception)
+    async def handle_unexpected_error(
+        request: Request, exc: Exception
+    ) -> JSONResponse:
+        return _error_response(
+            request,
+            500,
+            "internal_error",
+            "An unexpected error occurred. Please try again shortly.",
+            error_type=type(exc).__name__,
+        )
 
     @app.middleware("http")
     async def log_requests(request: Request, call_next):
+        trace_id = uuid.uuid4().hex
+        request.state.trace_id = trace_id
         start = time.perf_counter()
-        response = await call_next(request)
+        try:
+            response = await call_next(request)
+        except Exception as exc:
+            duration_ms = round((time.perf_counter() - start) * 1000, 2)
+            logger.error(
+                json.dumps(
+                    {
+                        "trace_id": trace_id,
+                        "method": request.method,
+                        "path": request.url.path,
+                        "status": 500,
+                        "duration_ms": duration_ms,
+                        "error_type": type(exc).__name__,
+                    }
+                )
+            )
+            raise
+
         duration_ms = round((time.perf_counter() - start) * 1000, 2)
-        log_entry = {
+        log_entry: dict[str, object] = {
+            "trace_id": trace_id,
             "method": request.method,
             "path": request.url.path,
             "status": response.status_code,
             "duration_ms": duration_ms,
         }
+        error_code = getattr(request.state, "error_code", None)
+        error_type = getattr(request.state, "error_type", None)
+        if error_code:
+            log_entry["error_code"] = error_code
+        if error_type:
+            log_entry["error_type"] = error_type
         logger.info(json.dumps(log_entry))
         return response
 
     @app.get("/health/live")
     def health_live() -> dict[str, str]:
         return {"status": "ok", "service": "api"}
+
+    @app.get("/health/ready")
+    def health_ready(
+        request: Request,
+        db: Annotated[Session, Depends(get_db)],
+    ) -> dict[str, object]:
+        try:
+            check_database_ready(db)
+        except SQLAlchemyError as exc:
+            request.state.error_type = type(exc).__name__
+            raise ApiError(
+                status_code=503,
+                code="database_unavailable",
+                message="Database is unavailable.",
+            ) from None
+        return {"status": "ok", "service": "api", "checks": {"database": "ok"}}
 
     @app.get("/v1/public-info")
     def public_info() -> dict[str, str]:
@@ -213,12 +326,13 @@ def create_app() -> FastAPI:
         response_model=SendMessageResponse,
     )
     def send_message(
+        request: Request,
         conversation_id: uuid.UUID,
         payload: CreateMessageRequest,
         principal: Annotated[Principal, Depends(get_current_principal)],
         db: Annotated[Session, Depends(get_db)],
     ) -> SendMessageResponse:
-        trace_id = uuid.uuid4().hex
+        trace_id = _get_trace_id(request)
         turn, reply = repositories.create_fixture_turn_and_messages(
             db,
             tenant_id=principal.tenant_id,

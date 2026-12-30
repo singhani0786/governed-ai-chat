@@ -152,3 +152,57 @@ Returns the explicit turn status (`running`, `completed`, or `failed`), optional
 - **`GET /v1/public-info`:** Returns non-secret, non-identity runtime metadata (`{"display_name": "...", "auth_mode": "..."}`).
 - **Browser API Prefix:** Browser code calls relative `/api/...` (configured via runtime `/config.json`). Nginx serves `/config.json` with `Cache-Control: no-store`.
 - **CORS:** Default `CORS_ALLOW_ORIGINS` is empty (`[]`) behind single-origin Nginx (`http://localhost:8080`). Unapproved cross-origin requests do not receive `Access-Control-Allow-Origin`. Wildcard `*` is rejected at startup.
+
+
+---
+
+# Health Readiness & Standard Error Examples (T14)
+
+## `GET /health/ready`
+
+Runs a bounded PostgreSQL check (`connect_timeout=2`, `statement_timeout=2000ms`, `SELECT 1`):
+- **Ready (`200 OK`):** `{"status": "ok", "service": "api", "checks": {"database": "ok"}}`
+- **Database unavailable (`503 Service Unavailable`):** Returns Section 5 error envelope with `code: "database_unavailable"`, while `GET /health/live` continues returning `200 OK`.
+
+## Section 5 Error Envelope Examples (`400`–`503`)
+
+Every error uses `{"error": {"code": "...", "message": "...", "trace_id": "<32-hex>"}}`:
+
+| HTTP Status | `error.code` | When returned |
+| --- | --- | --- |
+| `400` | `bad_request` | Malformed request semantics |
+| `401` | `unauthorized` | Missing or unconfigured authentication |
+| `403` | `forbidden` | Authenticated caller lacks permission |
+| `404` | `not_found` | Unknown route or non-owned resource |
+| `409` | `turn_in_progress` / `turn_failed` / `conflict` | Active duplicate turn or failed turn replay |
+| `422` | `validation_error` / `invalid_cursor` | Invalid JSON, field bounds, or pagination cursor |
+| `429` | `rate_limited` | User or tenant quota exceeded |
+| `503` | `database_unavailable` / `reply_failed` | Database outage or failed dependency |
+
+
+
+
+---
+
+# Health Readiness & Standard Error Examples (T14)
+
+## `GET /health/ready`
+
+Runs a bounded PostgreSQL check (`connect_timeout=2`, `statement_timeout=2000ms`, `SELECT 1`):
+- **Ready (`200 OK`):** `{"status": "ok", "service": "api", "checks": {"database": "ok"}}`
+- **Database unavailable (`503 Service Unavailable`):** Returns Section 5 error envelope with `code: "database_unavailable"`, while `GET /health/live` continues returning `200 OK`.
+
+## Section 5 Error Envelope Examples (`400`–`503`)
+
+Every error uses `{"error": {"code": "...", "message": "...", "trace_id": "<32-hex>"}}`:
+
+| HTTP Status | `error.code` | When returned |
+| --- | --- | --- |
+| `400` | `bad_request` | Malformed request semantics |
+| `401` | `unauthorized` | Missing or unconfigured authentication |
+| `403` | `forbidden` | Authenticated caller lacks permission |
+| `404` | `not_found` | Unknown route or non-owned resource |
+| `409` | `turn_in_progress` / `turn_failed` / `conflict` | Active duplicate turn or failed turn replay |
+| `422` | `validation_error` / `invalid_cursor` | Invalid JSON, field bounds, or pagination cursor |
+| `429` | `rate_limited` | User or tenant quota exceeded |
+| `503` | `database_unavailable` / `reply_failed` | Database outage or failed dependency |

@@ -18,6 +18,9 @@ type PendingTurn = {
 };
 
 function getErrorText(err: unknown): string {
+  if (err instanceof ChatApiError) {
+    return err.traceId ? `${err.message} (trace_id: ${err.traceId})` : err.message;
+  }
   if (err instanceof Error && err.message) {
     return err.message;
   }
