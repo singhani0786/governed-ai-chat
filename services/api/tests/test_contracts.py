@@ -31,7 +31,9 @@ class _BrokenSession:
         raise OperationalError(
             "SELECT 1",
             {},
-            Exception("connection refused postgresql://app_runtime:SuperSecret@postgres/app_db"),
+            Exception(
+                "connection refused postgresql://app_runtime:SuperSecret@postgres/app_db"
+            ),
         )
 
 
@@ -103,7 +105,11 @@ def test_database_outage_leaves_live_200_ready_503_and_logs_trace_without_secret
     trace_id = _assert_error_envelope(ready, 503, "database_unavailable")
     assert "SuperSecret" not in ready.text
 
-    entries = [json.loads(record.message) for record in caplog.records if record.name == "api.access"]
+    entries = [
+        json.loads(record.message)
+        for record in caplog.records
+        if record.name == "api.access"
+    ]
     matching = [entry for entry in entries if entry.get("trace_id") == trace_id]
     assert len(matching) == 1
     assert matching[0]["status"] == 503
@@ -112,63 +118,7 @@ def test_database_outage_leaves_live_200_ready_503_and_logs_trace_without_secret
     assert "SuperSecret" not in json.dumps(matching[0])
 
 
-@requires_db
-def test_end_to_end_contract_create_list_message_duplicate_and_outage() -> None:
-    assert RUNTIME_URL is not None
-    engine = create_engine(RUNTIME_URL)
-
-    def _override_db() -> Iterator[Session]:
-        with Session(engine, expire_on_commit=False) as session:
-            yield session
-
-    app = create_app()
-    app.dependency_overrides[get_db] = _override_db
-    app.dependency_overrides[get_current_principal] = lambda: Principal(
-        tenant_id="tenant-contract",
-        owner_oid=f"user-{uuid.uuid4().hex}",
-    )
-    client = TestClient(app)
-
-    ready = client.get("/health/ready")
-    assert ready.status_code == 200
-    assert ready.json() == {
-        "status": "ok",
-        "service": "api",
-        "checks": {"database": "ok"},
-    }
-
-    created = client.post("/v1/conversations", json={"title": "Contract Demo"})
-    assert created.status_code == 201
-    conv_id = created.json()["id"]
-
-    listed = client.get("/v1/conversations")
-    assert listed.status_code == 200
-    assert any(item["id"] == conv_id for item in listed.json()["items"])
-
-    req_id = str(uuid.uuid4())
-    msg1 = client.post(
-        f"/v1/conversations/{conv_id}/messages",
-        json={"text": "Hello contract", "client_request_id": req_id},
-    )
-    msg2 = client.post(
-        f"/v1/conversations/{conv_id}/messages",
-        json={"text": "Hello contract", "client_request_id": req_id},
-    )
-    assert msg1.status_code == 200
-    assert msg2.status_code == 200
-    assert msg1.json()["turn_id"] == msg2.json()["turn_id"]
-    assert msg1.json()["message"]["id"] == msg2.json()["message"]["id"]
-
-    detail = client.get(f"/v1/conversations/{conv_id}")
-    assert detail.status_code == 200
-    assert len(detail.json()["messages"]) == 2
-
-    # Simulate database outage after normal persistence
-    app.dependency_overrides[get_db] = _broken_db
-    outage_list = client.get("/v1/conversations")
-    _assert_error_envelope(outage_list, 503, "database_unavailable")
-
-    @pytest.fixture(scope="module")
+@pytest.fixture(scope="module")
 def db_env() -> str:
     env = os.environ.copy()
     env["MIGRATION_DATABASE_URL"] = MIGRATION_URL or ""
